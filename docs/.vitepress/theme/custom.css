@@ -1,0 +1,111 @@
+/**
+ * 自定义主题 —— AI 质感的紫粉渐变风格
+ * 覆盖 VitePress 默认主题变量 + 首页视觉增强
+ */
+
+/* ---------- 品牌色 ---------- */
+:root {
+  --vp-c-brand-1: #8b5cf6;
+  --vp-c-brand-2: #a78bfa;
+  --vp-c-brand-3: #7c3aed;
+  --vp-c-brand-soft: rgba(139, 92, 246, 0.14);
+
+  /* Hero 渐变标题 */
+  --vp-home-hero-name-color: transparent;
+  --vp-home-hero-name-background: linear-gradient(120deg, #bd34fe 30%, #41d1ff);
+
+  /* Hero 图片光晕（即使没放 image 也保留变量） */
+  --vp-home-hero-image-background-image: linear-gradient(-45deg, #8b5cf6 50%, #ec4899 50%);
+  --vp-home-hero-image-filter: blur(48px);
+}
+
+.dark {
+  --vp-c-brand-1: #a78bfa;
+  --vp-c-brand-2: #c4b5fd;
+  --vp-c-brand-3: #8b5cf6;
+}
+
+/* ---------- Hero 标题：流动渐变 ---------- */
+.VPHero .name .clip {
+  background: linear-gradient(120deg, #bd34fe 30%, #41d1ff) !important;
+  background-size: 200% 200% !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent;
+  animation: hero-gradient 6s ease infinite;
+}
+
+@keyframes hero-gradient {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* ---------- 首页背景光晕 ---------- */
+.VPHome {
+  position: relative;
+  overflow: hidden;
+}
+
+.VPHome::before {
+  content: '';
+  position: absolute;
+  top: -120px;
+  left: 50%;
+  width: min(1000px, 95vw);
+  height: 560px;
+  transform: translateX(-50%);
+  background: radial-gradient(
+    50% 50% at 50% 50%,
+    rgba(139, 92, 246, 0.28),
+    rgba(236, 72, 153, 0.12) 45%,
+    transparent 72%
+  );
+  filter: blur(70px);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.dark .VPHome::before {
+  background: radial-gradient(
+    50% 50% at 50% 50%,
+    rgba(167, 139, 250, 0.22),
+    rgba(236, 72, 153, 0.1) 45%,
+    transparent 72%
+  );
+}
+
+/* ---------- 主按钮：渐变 ---------- */
+.VPButton.brand {
+  border: none;
+  background: linear-gradient(120deg, #8b5cf6, #ec4899);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.VPButton.brand:hover {
+  background: linear-gradient(120deg, #8b5cf6, #ec4899);
+  filter: brightness(1.08);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(139, 92, 246, 0.35);
+}
+
+/* ---------- 功能卡片：悬浮上浮 + 发光描边 ---------- */
+.VPFeature {
+  transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+  backdrop-filter: blur(6px);
+}
+
+.VPFeature:hover {
+  border-color: var(--vp-c-brand-1);
+  transform: translateY(-5px);
+  box-shadow: 0 14px 32px rgba(139, 92, 246, 0.18);
+}
+
+.VPFeature .icon {
+  font-size: 26px;
+  background: var(--vp-c-brand-soft) !important;
+  transition: transform 0.25s ease;
+}
+
+.VPFeature:hover .icon {
+  transform: scale(1.08) rotate(-4deg);
+}

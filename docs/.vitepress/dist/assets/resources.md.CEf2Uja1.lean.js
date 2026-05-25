@@ -1,0 +1,1 @@
+import{_ as e,H as r,f as l,i as t}from"./chunks/framework.Cvt1eIE0.js";const d=JSON.parse('{"title":"学习资源","description":"","frontmatter":{},"headers":[],"relativePath":"resources.md","filePath":"resources.md"}'),i={name:"resources.md"};function n(o,a,h,s,p,c){return r(),l("div",null,[...a[0]||(a[0]=[t("",14)])])}const _=e(i,[["render",n]]);export{d as __pageData,_ as default};
